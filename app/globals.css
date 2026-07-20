@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   Qubulashe Tech Innovations — Design System
+   ------------------------------------------------------------
+   Palette:  Deep navy base + electric teal accent + cool neutrals
+   Type:     Space Grotesk (display) / Inter (body)
+   Motion:   Subtle fade + slide reveals, reduced-motion aware
+   ============================================================ */
+
+@theme {
+  /* --- Brand: Navy scale (base + surfaces) --- */
+  --color-navy-950: #050e19;
+  --color-navy-900: #071322;
+  --color-navy-800: #0b1e33;
+  --color-navy-700: #102a46;
+  --color-navy-600: #163a5e;
+  --color-navy-500: #1f4e7a;
+  --color-navy-400: #356594;
+
+  /* --- Brand: Electric teal accent --- */
+  --color-teal-300: #6cf0e3;
+  --color-teal-400: #34ddce;
+  --color-teal-500: #12c7ba;
+  --color-teal-600: #0ba398;
+  --color-teal-700: #0a7f77;
+
+  /* --- Neutrals (cool, tech-forward) --- */
+  --color-cloud: #f5f8fb;
+  --color-mist: #e8eef4;
+  --color-fog: #d4dde7;
+  --color-slate-soft: #64748b;
+  --color-ink: #0c1826;
+
+  /* --- Semantic aliases --- */
+  --color-background: #ffffff;
+  --color-foreground: var(--color-ink);
+  --color-accent: var(--color-teal-500);
+
+  /* --- Typography --- */
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* --- Fluid display size for hero headlines --- */
+  --text-display: clamp(2.5rem, 1.4rem + 4.5vw, 4.75rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+
+  /* --- Motion tokens --- */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ------------------------------------------------------------
+   Base styles
+   ------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem; /* offset sticky header on anchor jumps */
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  /* Visible focus ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid var(--color-teal-500);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--color-teal-500);
+    color: var(--color-navy-900);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------
+   Reusable utilities
+   ------------------------------------------------------------ */
+@layer utilities {
+  /* Accent gradient for emphasised words in headings */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-teal-400),
+      var(--color-teal-600)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Dotted grid backdrop for dark sections */
+  .bg-grid {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.06) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  /* Ambient radial glow behind hero / dark bands */
+  .bg-glow {
+    background:
+      radial-gradient(60% 55% at 78% 12%, rgba(18, 199, 186, 0.18), transparent 60%),
+      radial-gradient(50% 50% at 12% 88%, rgba(53, 101, 148, 0.24), transparent 60%);
+  }
+}
+
+/* ------------------------------------------------------------
+   Scroll reveal — toggled by <Reveal /> via IntersectionObserver
+   ------------------------------------------------------------ */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
