@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { AboutPreview } from "@/components/sections/AboutPreview";
+import { TrustBand } from "@/components/sections/TrustBand";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
-import { Team } from "@/components/sections/Team";
-import { StatsBand } from "@/components/sections/StatsBand";
+import { Training } from "@/components/sections/Training";
 import { ContactCta } from "@/components/sections/ContactCta";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Our story and mission: crafting technology that drives African growth while opening real opportunity for underserved communities.",
+    "Qubulashe Tech Innovations is a technology company based in Dutywa, Eastern Cape, providing affordable technology solutions, internet services, and digital skills training.",
 };
 
 export default function AboutPage() {
@@ -18,17 +18,14 @@ export default function AboutPage() {
       <PageHero
         breadcrumb="About"
         eyebrow="Who we are"
-        title="Talent is everywhere. Opportunity is not."
-        intro="We build cutting-edge technology for African businesses, and we reinvest that work into the communities the tech economy has left behind."
+        title="A technology company rooted in Dutywa"
+        intro="Our goal is to empower rural communities and small businesses with the tools and knowledge to grow in the digital economy."
       />
-      <AboutPreview />
-      <StatsBand />
+      <AboutPreview showCta={false} />
+      <TrustBand />
       <WhyChooseUs />
-      <Team />
-      <ContactCta
-        title="Join us in changing what’s possible"
-        intro="Whether you want to build a product or support our community mission, we’d love to talk."
-      />
+      <Training />
+      <ContactCta />
     </>
   );
 }

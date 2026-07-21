@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import { Mail, MapPin, Clock, MessageCircle, Truck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -7,28 +7,39 @@ import { site } from "@/lib/site";
 
 const details = [
   {
+    icon: MessageCircle,
+    label: "WhatsApp",
+    value: site.whatsapp.display,
+    href: site.whatsapp.link,
+    external: true,
+  },
+  {
     icon: Mail,
     label: "Email",
     value: site.email,
     href: `mailto:${site.email}`,
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: site.phone,
-    href: `tel:${site.phone.replace(/\s/g, "")}`,
+    external: false,
   },
   {
     icon: MapPin,
-    label: "Office",
-    value: `${site.address.line1}, ${site.address.line2}, ${site.address.country}`,
+    label: "Location",
+    value: site.location,
     href: undefined,
+    external: false,
   },
   {
     icon: Clock,
     label: "Hours",
-    value: "Mon–Fri, 08:00–17:00 SAST",
+    value: site.hours,
     href: undefined,
+    external: false,
+  },
+  {
+    icon: Truck,
+    label: "Delivery",
+    value: `Available in ${site.serviceArea}`,
+    href: undefined,
+    external: false,
   },
 ];
 
@@ -39,8 +50,8 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
         {showHeading && (
           <SectionHeading
             eyebrow="Contact"
-            title="Let’s build what’s next"
-            intro="Tell us about your project or your community initiative. We reply to every enquiry within one business day."
+            title="Tell us what you need"
+            intro="Message us on WhatsApp for the quickest reply, or send the form below and we will get back to you."
           />
         )}
 
@@ -48,10 +59,10 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
           {/* Details */}
           <Reveal className="lg:col-span-5">
             <div className="rounded-3xl bg-navy-900 p-8 text-white lg:p-10">
-              <h3 className="font-display text-2xl font-bold">Talk to our team</h3>
+              <h3 className="font-display text-2xl font-bold">Get in touch</h3>
               <p className="mt-3 text-mist/70">
-                Whether you are launching a startup, modernising an enterprise, or
-                partnering on community impact, we would love to hear from you.
+                Whether it is a repair, a router, a point-of-sale setup, or a
+                training workshop, we are happy to help.
               </p>
               <ul className="mt-8 space-y-6">
                 {details.map((d) => {
@@ -76,6 +87,9 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
                       {d.href ? (
                         <a
                           href={d.href}
+                          {...(d.external
+                            ? { target: "_blank", rel: "noopener noreferrer" }
+                            : {})}
                           className="flex items-start gap-4 transition-colors hover:text-teal-400"
                         >
                           {content}

@@ -53,7 +53,7 @@ function ServiceCard({
 
       <div className="mt-6 flex-1" />
       <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-teal-600 transition-colors group-hover:text-teal-700">
-        {detailed ? "Discuss this service" : "Learn more"}
+        {detailed ? "Ask about this service" : "Learn more"}
         <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
       </span>
       {/* Full-card link keeps the whole card clickable and keyboard accessible */}
@@ -62,7 +62,7 @@ function ServiceCard({
         className="absolute inset-0 rounded-2xl"
         aria-label={
           detailed
-            ? `Discuss ${service.title} with our team`
+            ? `Ask us about ${service.title}`
             : `Learn more about ${service.title}`
         }
       />
@@ -86,8 +86,8 @@ export function ServicesGrid({
           <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
             <SectionHeading
               eyebrow="What we do"
-              title="Solutions engineered for real-world impact"
-              intro="From intelligent automation to secure, scalable platforms, we cover the full stack of what a growing African business needs to compete."
+              title="Practical technology services, close to home"
+              intro="From fixing a laptop to getting a shop online, we cover the everyday technology needs of households, small businesses, schools, and NGOs."
             />
             {showCta && (
               <Reveal delay={120} className="shrink-0">

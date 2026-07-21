@@ -1,12 +1,13 @@
-import { ArrowRight } from "lucide-react";
+import { MessageCircle, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/lib/site";
 
 /** Full-width closing call-to-action band. */
 export function ContactCta({
-  title = "Ready to build something that lasts?",
-  intro = "Let’s talk about how AI and thoughtful software can move your business, and your community, forward.",
+  title = "Need a hand with your technology?",
+  intro = "Send us a message on WhatsApp and tell us what you need. We are open Monday to Saturday.",
 }: {
   title?: string;
   intro?: string;
@@ -23,17 +24,23 @@ export function ContactCta({
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-lg text-mist/70">{intro}</p>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-              <Button href="/contact" size="lg">
-                Start a project
-                <ArrowRight className="h-4 w-4" aria-hidden />
+              <Button
+                href={site.whatsapp.link}
+                size="lg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden />
+                Chat on WhatsApp
               </Button>
               <Button
-                href="/case-studies"
+                href="/contact"
                 size="lg"
                 variant="secondary"
                 className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
               >
-                See our work
+                Send a message
+                <ArrowRight className="h-4 w-4" aria-hidden />
               </Button>
             </div>
           </div>

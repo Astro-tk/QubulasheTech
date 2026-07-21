@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
+import { Training } from "@/components/sections/Training";
 import { Process } from "@/components/sections/Process";
-import { StatsBand } from "@/components/sections/StatsBand";
+import { TrustBand } from "@/components/sections/TrustBand";
 import { ContactCta } from "@/components/sections/ContactCta";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "AI solutions, custom software, database development, cybersecurity, and networking, engineered for growth across African markets.",
+    "Computer and laptop repairs, 4G and 5G routers, WiFi installation, POS setup, website design, digital skills training, and technology procurement in Dutywa, Eastern Cape.",
 };
 
 export default function ServicesPage() {
@@ -17,15 +18,16 @@ export default function ServicesPage() {
       <PageHero
         breadcrumb="Services"
         eyebrow="What we do"
-        title="Full-stack technology, built for growth"
-        intro="From intelligent AI to secure infrastructure, we deliver the capabilities a modern African business needs to compete and scale."
+        title="Technology services for homes, businesses, and schools"
+        intro="Repairs, internet, business systems, training, and equipment supply, all handled by one local team in Dutywa."
       />
       <ServicesGrid detailed showHeading={false} showCta={false} />
+      <Training />
       <Process />
-      <StatsBand />
+      <TrustBand />
       <ContactCta
-        title="Not sure where to start?"
-        intro="Book a free discovery call and we’ll help you map the highest-impact next step for your business."
+        title="Not sure what you need?"
+        intro="Describe the problem on WhatsApp and we will tell you what it takes to sort it out."
       />
     </>
   );

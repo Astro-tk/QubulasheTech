@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
-import { navLinks } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -77,9 +77,14 @@ export function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Button href="/contact" size="md">
-            Start a project
-            <ArrowRight className="h-4 w-4" aria-hidden />
+          <Button
+            href={site.whatsapp.link}
+            size="md"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden />
+            WhatsApp us
           </Button>
         </div>
 
@@ -126,9 +131,15 @@ export function Header() {
             </ul>
           </nav>
           <div className="mt-5">
-            <Button href="/contact" size="lg" className="w-full">
-              Start a project
-              <ArrowRight className="h-4 w-4" aria-hidden />
+            <Button
+              href={site.whatsapp.link}
+              size="lg"
+              className="w-full"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden />
+              WhatsApp us
             </Button>
           </div>
         </Container>

@@ -1,26 +1,24 @@
 import { Hero } from "@/components/sections/Hero";
-import { StatsBand } from "@/components/sections/StatsBand";
+import { TrustBand } from "@/components/sections/TrustBand";
 import { ServicesGrid } from "@/components/sections/ServicesGrid";
 import { AboutPreview } from "@/components/sections/AboutPreview";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { Process } from "@/components/sections/Process";
-import { CaseStudies } from "@/components/sections/CaseStudies";
-import { Testimonials } from "@/components/sections/Testimonials";
-import { BlogPreview } from "@/components/sections/BlogPreview";
+import { WorkExamples } from "@/components/sections/WorkExamples";
+import { Training } from "@/components/sections/Training";
 import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <StatsBand />
+      <TrustBand />
       <ServicesGrid />
       <AboutPreview />
       <WhyChooseUs />
       <Process />
-      <CaseStudies />
-      <Testimonials />
-      <BlogPreview />
+      <WorkExamples />
+      <Training />
       <ContactSection />
     </>
   );

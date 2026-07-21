@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
+import { Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { site, navLinks } from "@/lib/site";
@@ -20,8 +20,8 @@ export function Footer() {
               {site.description}
             </p>
             <p className="mt-6 font-display text-lg font-medium text-white">
-              Talent is everywhere. Opportunity is not.
-              <span className="text-teal-400"> We&apos;re changing that.</span>
+              Technology Solutions for
+              <span className="text-teal-400"> Business &amp; Community</span>
             </p>
           </div>
 
@@ -50,7 +50,7 @@ export function Footer() {
               Services
             </h3>
             <ul className="mt-5 space-y-3 text-sm">
-              {services.slice(0, 5).map((service) => (
+              {services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`/services#${service.slug}`}
@@ -71,56 +71,41 @@ export function Footer() {
             <ul className="mt-5 space-y-4 text-sm">
               <li>
                 <a
-                  href={`mailto:${site.email}`}
+                  href={site.whatsapp.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-start gap-3 transition-colors hover:text-teal-400"
+                >
+                  <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden />
+                  WhatsApp {site.whatsapp.display}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex items-start gap-3 break-all transition-colors hover:text-teal-400"
                 >
                   <Mail className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden />
                   {site.email}
                 </a>
               </li>
-              <li>
-                <a
-                  href={`tel:${site.phone.replace(/\s/g, "")}`}
-                  className="inline-flex items-start gap-3 transition-colors hover:text-teal-400"
-                >
-                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden />
-                  {site.phone}
-                </a>
-              </li>
               <li className="inline-flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden />
-                <span>
-                  {site.address.line1}
-                  <br />
-                  {site.address.line2}
-                  <br />
-                  {site.address.country}
-                </span>
+                <span>{site.location}</span>
+              </li>
+              <li className="inline-flex items-start gap-3">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-teal-400" aria-hidden />
+                <span>{site.hours}</span>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col gap-6 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-white/10 py-8">
           <p className="text-xs text-mist/50">
             © {year} {site.name}. All rights reserved.
           </p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {site.socials.map((social) => (
-              <li key={social.label}>
-                <a
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-mist/60 transition-colors hover:text-teal-400"
-                >
-                  {social.label}
-                  <ArrowUpRight className="h-3 w-3" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
         </div>
       </Container>
     </footer>

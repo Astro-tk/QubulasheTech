@@ -12,8 +12,8 @@ export function Process() {
         <SectionHeading
           tone="light"
           eyebrow="How we work"
-          title="A clear, collaborative path from idea to impact"
-          intro="No black boxes and no surprises. Our four-step approach keeps you close to the work at every stage."
+          title="Simple, straightforward, no surprises"
+          intro="You will always know what we are doing and what it costs before we start."
         />
 
         <ol className="mt-16 grid gap-y-12 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">

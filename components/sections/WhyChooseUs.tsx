@@ -10,8 +10,8 @@ export function WhyChooseUs() {
         <SectionHeading
           align="center"
           eyebrow="Why Qubulashe"
-          title="A partner that is invested in your outcomes"
-          intro="We combine deep engineering craft with a genuine commitment to the communities and markets we serve."
+          title="A local team you can actually get hold of"
+          intro="We are part of this community, and we work the way our neighbours and local businesses need us to."
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

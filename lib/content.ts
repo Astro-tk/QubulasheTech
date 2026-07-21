@@ -1,50 +1,55 @@
 /**
- * Site content — real, tailored copy for Qubulashe Tech Innovations.
+ * Site content for Qubulashe Tech Innovations.
  *
- * Icons are `lucide-react` components chosen to match each item.
- * Images are Unsplash URLs (free to use). Every image below has an `alt`
- * string; replace the `image` URL to swap in a licensed / branded asset.
+ * Service copy, the About text, and contact details come from the client's
+ * supplied content. Icons are `lucide-react` components chosen to match each
+ * item. Images are Unsplash URLs (free to use) with a comment above each one so
+ * they are easy to swap for real photos of the business.
  */
 
 import type { LucideIcon } from "lucide-react";
 import {
-  BrainCircuit,
-  Code2,
-  Database,
-  ShieldCheck,
-  Network,
-  Users,
-  Building2,
-  Globe2,
+  Laptop,
+  Wifi,
+  Store,
   GraduationCap,
-  Target,
-  Handshake,
-  Rocket,
-  LineChart,
-  Compass,
-  Layers,
+  PackageSearch,
+  MapPin,
+  Clock,
+  Truck,
+  Users,
+  Wrench,
+  Banknote,
+  HeartHandshake,
+  MessageCircle,
+  ClipboardCheck,
   Headphones,
+  Smartphone,
+  FileText,
+  ShieldCheck,
+  School,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
-/* Trust / stats band                                                  */
-/* NOTE: These figures are plausible PLACEHOLDERS — swap for real data. */
+/* Trust band                                                          */
+/* Factual points from the client brief. No performance metrics are     */
+/* claimed here, since none were supplied.                              */
 /* ------------------------------------------------------------------ */
-export interface Stat {
+export interface TrustPoint {
   value: string;
   label: string;
   icon: LucideIcon;
 }
 
-export const stats: Stat[] = [
-  { value: "10+", label: "Years building across industries", icon: LineChart },
-  { value: "120+", label: "Projects delivered", icon: Layers },
-  { value: "45+", label: "Startups & enterprises served", icon: Building2 },
-  { value: "8,000+", label: "Youth reached through training", icon: GraduationCap },
+export const trustPoints: TrustPoint[] = [
+  { value: "Dutywa", label: "Based in the Eastern Cape", icon: MapPin },
+  { value: "Mon to Sat", label: "8:00 AM to 5:00 PM", icon: Clock },
+  { value: "Delivery", label: "In Dutywa and surrounding areas", icon: Truck },
+  { value: "Homes & business", label: "Plus schools and NGOs", icon: Users },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Core services                                                       */
+/* Core services (exactly as supplied by the client)                    */
 /* ------------------------------------------------------------------ */
 export interface Service {
   slug: string;
@@ -56,81 +61,114 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    slug: "ai-solutions",
-    title: "AI Solutions",
+    slug: "computer-laptop-solutions",
+    title: "Computer & Laptop Solutions",
     description:
-      "Applied machine learning and generative AI that turn everyday operations into a competitive edge, from intelligent automation to decision support tuned for local context.",
-    icon: BrainCircuit,
+      "Keep your computer working the way it should. We handle setup, software installation, repairs, upgrades, and ongoing maintenance for laptops and desktops.",
+    icon: Laptop,
     points: [
-      "Predictive analytics & forecasting",
-      "Generative AI assistants & chatbots",
-      "Computer vision & document intelligence",
+      "Setup and software installation",
+      "Repairs and upgrades",
+      "Ongoing maintenance",
     ],
   },
   {
-    slug: "custom-software",
-    title: "Custom Software Development",
+    slug: "internet-network-services",
+    title: "Internet & Network Services",
     description:
-      "Web, mobile, and cloud platforms engineered for scale and reliability; built the way your business actually works, not squeezed into off-the-shelf templates.",
-    icon: Code2,
+      "Get connected and stay connected. We supply 4G and 5G routers, install WiFi, and troubleshoot network problems for homes and businesses.",
+    icon: Wifi,
     points: [
-      "Web & mobile applications",
-      "API & systems integration",
-      "Cloud-native architecture",
+      "4G and 5G router sales",
+      "WiFi installation",
+      "Network troubleshooting",
     ],
   },
   {
-    slug: "database-development",
-    title: "Database Development",
+    slug: "business-technology-support",
+    title: "Business Technology Support",
     description:
-      "Data foundations you can trust: well-modelled, performant, and secure databases that keep information accurate, available, and ready for analytics.",
-    icon: Database,
+      "Practical technology to help your business sell and be found. We set up point-of-sale systems, build WhatsApp Business catalogues, and design basic websites.",
+    icon: Store,
     points: [
-      "Schema design & optimisation",
-      "Migration & modernisation",
-      "Data warehousing & pipelines",
+      "POS system setup and equipment supply",
+      "WhatsApp Business catalogues",
+      "Basic website design",
     ],
   },
   {
-    slug: "cybersecurity",
-    title: "Cybersecurity",
+    slug: "rural-youth-digital-training",
+    title: "Rural Youth Digital Training",
     description:
-      "Practical protection for growing organisations: assessments, hardening, and monitoring that keep your systems, customers, and reputation safe.",
-    icon: ShieldCheck,
+      "Digital skills training for young people in rural areas, delivered as workshops for schools and community groups.",
+    icon: GraduationCap,
     points: [
-      "Security assessments & audits",
-      "Threat monitoring & response",
-      "Security awareness training",
+      "Basic computer literacy: MS Word, Excel, Email",
+      "Smartphone for business and online tools",
+      "Social media management and online safety",
+      "CV writing and online job and bursary applications",
+      "Workshops for schools and community groups",
     ],
   },
   {
-    slug: "networking",
-    title: "Networking",
+    slug: "technology-procurement",
+    title: "Technology Procurement",
     description:
-      "Resilient connectivity that stays up when it matters. We design, deploy, and support networks built for real-world African infrastructure.",
-    icon: Network,
+      "Sourcing and supply of new technology equipment for individuals, schools, NGOs, and small businesses, with delivery available in Dutywa and surrounding areas.",
+    icon: PackageSearch,
     points: [
-      "Network design & deployment",
-      "Performance & reliability tuning",
-      "Managed connectivity & support",
-    ],
-  },
-  {
-    slug: "digital-transformation",
-    title: "Digital Transformation",
-    description:
-      "A guided path from legacy processes to modern, data-driven operations: strategy, delivery, and enablement so change actually sticks.",
-    icon: Compass,
-    points: [
-      "Technology strategy & roadmaps",
-      "Process automation",
-      "Team enablement & training",
+      "Equipment sourcing and supply",
+      "For individuals, schools, NGOs, and small businesses",
+      "Delivery in Dutywa and surrounding areas",
     ],
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Why choose us / differentiators                                     */
+/* Training topics (from the Rural Youth Digital Training service)      */
+/* ------------------------------------------------------------------ */
+export interface TrainingTopic {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+}
+
+export const trainingTopics: TrainingTopic[] = [
+  {
+    title: "Basic computer literacy",
+    description:
+      "Getting comfortable with MS Word, Excel, and email, the everyday tools that most jobs and studies expect.",
+    icon: FileText,
+  },
+  {
+    title: "Smartphone for business",
+    description:
+      "Using the phone already in your pocket as a business tool, along with the online services that go with it.",
+    icon: Smartphone,
+  },
+  {
+    title: "Social media and online safety",
+    description:
+      "Managing social media accounts well, and staying safe from scams and privacy risks online.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "CV writing and applications",
+    description:
+      "Writing a CV that gets read, and applying for jobs and bursaries online with confidence.",
+    icon: ClipboardCheck,
+  },
+  {
+    title: "School and community workshops",
+    description:
+      "Group sessions run on site for schools and community organisations across the district.",
+    icon: School,
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Why choose us                                                       */
+/* Positioning drawn from the client's About text and service list.     */
 /* ------------------------------------------------------------------ */
 export interface Differentiator {
   title: string;
@@ -140,45 +178,45 @@ export interface Differentiator {
 
 export const differentiators: Differentiator[] = [
   {
-    title: "A decade of proven delivery",
+    title: "Local and on the ground",
     description:
-      "A seasoned team with roughly ten years of shipping digital transformation across finance, retail, agriculture, and the public sector.",
-    icon: LineChart,
+      "We are based in Dutywa, not a call centre in another province. You can reach a real person who knows the area.",
+    icon: MapPin,
   },
   {
-    title: "Built for African markets",
+    title: "Affordable by design",
     description:
-      "We design for local realities: intermittent connectivity, mobile-first users, and multi-currency, multi-language needs.",
-    icon: Globe2,
+      "Our solutions are priced for rural households and small businesses, not for corporate budgets.",
+    icon: Banknote,
   },
   {
-    title: "Startup-friendly partnership",
+    title: "One place for everything tech",
     description:
-      "From MVP to scale, we work as an extension of your team, matching pace and budget without compromising on quality.",
-    icon: Rocket,
+      "Repairs, internet, point of sale, and equipment supply, all handled by the same team.",
+    icon: Wrench,
   },
   {
-    title: "Security by default",
+    title: "Easy to reach on WhatsApp",
     description:
-      "Every solution is engineered with security and data protection built in, not bolted on after launch.",
-    icon: ShieldCheck,
+      "Message us on WhatsApp to describe the problem and we will tell you what it takes to fix it.",
+    icon: MessageCircle,
   },
   {
-    title: "Opportunity, built in",
+    title: "Committed to the community",
     description:
-      "Our work funds and fuels training programmes that bring real tech skills to rural and underserved communities.",
-    icon: GraduationCap,
+      "We run digital skills training for young people in rural areas so that opportunity reaches further.",
+    icon: HeartHandshake,
   },
   {
-    title: "Support that stays",
+    title: "Support after the job",
     description:
-      "We do not disappear at handover. Ongoing support and enablement keep your systems, and your people, moving forward.",
+      "We do not disappear once the setup is done. Come back to us when something needs attention.",
     icon: Headphones,
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Approach / process                                                  */
+/* How we work                                                         */
 /* ------------------------------------------------------------------ */
 export interface ProcessStep {
   step: string;
@@ -190,225 +228,93 @@ export interface ProcessStep {
 export const processSteps: ProcessStep[] = [
   {
     step: "01",
-    title: "Discover",
+    title: "Get in touch",
     description:
-      "We listen first, mapping your goals, users, and constraints to understand what success really looks like.",
-    icon: Compass,
+      "Message us on WhatsApp or send an email describing what you need, whether it is a repair, a router, or a workshop.",
+    icon: MessageCircle,
   },
   {
     step: "02",
-    title: "Design",
+    title: "We assess",
     description:
-      "We shape a clear, pragmatic solution and architecture, validated with prototypes before a line of production code is written.",
-    icon: Target,
+      "We look at the device, the site, or the requirement, then explain clearly what is involved and what it will cost.",
+    icon: ClipboardCheck,
   },
   {
     step: "03",
-    title: "Build",
+    title: "We deliver",
     description:
-      "We deliver in focused, transparent iterations, so you see working software early and often, never a black box.",
-    icon: Code2,
+      "We do the repair, install the connection, set up the system, or run the training session.",
+    icon: Wrench,
   },
   {
     step: "04",
-    title: "Grow",
+    title: "We stay available",
     description:
-      "We launch, measure, and improve, enabling your team and scaling the solution as your business expands.",
-    icon: Rocket,
+      "If something needs adjusting afterwards, you know where to find us. We are here six days a week.",
+    icon: Headphones,
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Case studies                                                        */
-/* NOTE: Illustrative examples with placeholder metrics — replace with */
-/* real client work and permissioned figures.                          */
+/* How we help (illustrative examples)                                  */
+/*                                                                      */
+/* IMPORTANT: These are examples of the kind of work we do, written to   */
+/* show what each service looks like in practice. They are NOT real      */
+/* client case studies and contain no client names or claimed results.   */
+/* Replace with real jobs (with the customer's permission) when          */
+/* available.                                                           */
 /* ------------------------------------------------------------------ */
-export interface CaseStudy {
+export interface WorkExample {
   title: string;
-  sector: string;
+  audience: string;
   summary: string;
-  metric: string;
-  metricLabel: string;
+  outcome: string;
   image: string;
   alt: string;
 }
 
-export const caseStudies: CaseStudy[] = [
+export const workExamples: WorkExample[] = [
   {
-    title: "AI-powered credit scoring for a fintech lender",
-    sector: "Financial Services",
+    title: "Getting a spaza shop selling online",
+    audience: "Small business",
     summary:
-      "We built a machine-learning credit model tuned to thin-file, mobile-money customers, opening responsible lending to first-time borrowers.",
-    metric: "3x",
-    metricLabel: "faster loan approvals",
-    // Unsplash — fintech / mobile payments. Replace with a licensed asset.
+      "A local shop needs to take card payments and show customers what is in stock without printing a catalogue.",
+    outcome:
+      "We set up the point-of-sale equipment and build a WhatsApp Business catalogue the owner can update from their phone.",
+    // Unsplash — small shop owner at a counter. Replace with a real photo of your work.
     image:
       "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80",
-    alt: "Person using a mobile banking app on a smartphone",
+    alt: "Shop owner accepting a card payment at a counter",
   },
   {
-    title: "Cloud platform for an agri-tech supply chain",
-    sector: "Agriculture",
+    title: "Bringing a household online",
+    audience: "Homes",
     summary:
-      "A custom platform connecting smallholder farmers to buyers, with offline-first data capture built for low-connectivity regions.",
-    metric: "40%",
-    metricLabel: "less post-harvest loss",
-    // Unsplash — African agriculture / farming. Replace with a licensed asset.
+      "A family has no fixed line and needs reliable internet for schoolwork and job applications.",
+    outcome:
+      "We supply a 4G or 5G router, install the WiFi, and make sure the signal reaches every room in the house.",
+    // Unsplash — WiFi router at home. Replace with a real photo of your work.
     image:
-      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1200&q=80",
-    alt: "Farmer inspecting crops in a green field",
+      "https://images.unsplash.com/photo-1606904825846-647eb07f5be2?auto=format&fit=crop&w=1200&q=80",
+    alt: "WiFi router set up on a table in a home",
   },
   {
-    title: "Security overhaul for a national retailer",
-    sector: "Retail",
+    title: "Running a school digital skills workshop",
+    audience: "Schools and community groups",
     summary:
-      "End-to-end security assessment, hardening, and staff awareness training that closed critical gaps ahead of a rapid store rollout.",
-    metric: "90%",
-    metricLabel: "fewer critical vulnerabilities",
-    // Unsplash — retail / point of sale. Replace with a licensed asset.
-    image:
-      "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
-    alt: "Shopper browsing products inside a modern retail store",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Testimonials                                                        */
-/* NOTE: Placeholder quotes and names — replace with real, approved     */
-/* client testimonials.                                                 */
-/* ------------------------------------------------------------------ */
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-  company: string;
-}
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Qubulashe felt less like a vendor and more like part of our founding team. They shipped our first product in weeks and stuck with us as we scaled.",
-    name: "Thandiwe Nkosi",
-    role: "Co-founder & CEO",
-    company: "Paylane (fintech startup)",
-  },
-  {
-    quote:
-      "Their AI model gave us insight we simply did not have before. The impact on our operations was immediate and measurable.",
-    name: "Kwame Mensah",
-    role: "Head of Operations",
-    company: "GreenRoots Agri",
-  },
-  {
-    quote:
-      "The security review was thorough and, crucially, practical. They fixed what mattered and trained our people to keep it that way.",
-    name: "Aisha Abubakar",
-    role: "IT Director",
-    company: "Northern Retail Group",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Team                                                                */
-/* NOTE: Placeholder people — replace names, roles, and photos.         */
-/* ------------------------------------------------------------------ */
-export interface TeamMember {
-  name: string;
-  role: string;
-  image: string;
-  alt: string;
-}
-
-export const team: TeamMember[] = [
-  {
-    name: "Sipho Dlamini",
-    role: "Founder & CEO",
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-    alt: "Portrait of a smiling man in a collared shirt",
-  },
-  {
-    name: "Naledi Mokoena",
-    role: "Head of AI",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-    alt: "Portrait of a professional woman smiling",
-  },
-  {
-    name: "Emeka Okafor",
-    role: "Lead Software Engineer",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-    alt: "Portrait of a man with a short beard looking at the camera",
-  },
-  {
-    name: "Zanele Khumalo",
-    role: "Head of Community Programmes",
-    image:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
-    alt: "Portrait of a woman smiling warmly",
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/* Blog / insights preview                                             */
-/* NOTE: Placeholder articles — replace with real posts.                */
-/* ------------------------------------------------------------------ */
-export interface Post {
-  slug: string;
-  title: string;
-  category: string;
-  excerpt: string;
-  date: string;
-  readingTime: string;
-  image: string;
-  alt: string;
-}
-
-export const posts: Post[] = [
-  {
-    slug: "ai-for-african-startups",
-    title: "How African startups can put AI to work without a data-science team",
-    category: "AI",
-    excerpt:
-      "Practical, low-risk ways early-stage companies can adopt AI today, and the traps to avoid on the way.",
-    date: "2026-06-18",
-    readingTime: "6 min read",
-    // Unsplash — AI / technology concept. Replace with a licensed asset.
-    image:
-      "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
-    alt: "Abstract visualisation of a neural network",
-  },
-  {
-    slug: "cybersecurity-basics-smes",
-    title: "Cybersecurity basics every growing African business should get right",
-    category: "Security",
-    excerpt:
-      "The handful of fundamentals that stop the majority of attacks, explained without the jargon.",
-    date: "2026-05-30",
-    readingTime: "5 min read",
-    // Unsplash — cybersecurity / lock. Replace with a licensed asset.
-    image:
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
-    alt: "Glowing padlock icon representing digital security",
-  },
-  {
-    slug: "closing-the-opportunity-gap",
-    title: "Closing the opportunity gap: tech skills for rural communities",
-    category: "Community",
-    excerpt:
-      "Inside our programme bringing networking, security, and software fundamentals to underserved youth.",
-    date: "2026-05-12",
-    readingTime: "7 min read",
-    // Unsplash — students / classroom learning. Replace with a licensed asset.
+      "A school wants its learners to leave with practical computer skills and the ability to apply for bursaries online.",
+    outcome:
+      "We run a workshop covering Word, Excel, email, CV writing, and online safety, using equipment we bring with us.",
+    // Unsplash — students learning on computers. Replace with a real photo of your training.
     image:
       "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
-    alt: "Group of students collaborating around laptops",
+    alt: "Group of learners working together at laptops in a classroom",
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Mission / impact highlights (About + Why sections)                  */
+/* Community impact highlights (About section)                          */
 /* ------------------------------------------------------------------ */
 export interface Impact {
   title: string;
@@ -418,21 +324,21 @@ export interface Impact {
 
 export const impactHighlights: Impact[] = [
   {
-    title: "Skills for underserved youth",
+    title: "Digital skills for rural youth",
     description:
-      "Free cybersecurity awareness and networking fundamentals delivered to rural and disadvantaged communities.",
+      "Training young people in the practical computer and smartphone skills that jobs and studies ask for.",
     icon: GraduationCap,
   },
   {
-    title: "Real job opportunities",
+    title: "Support for small businesses",
     description:
-      "Pathways into paid tech work for people whose talent has never had a fair shot.",
-    icon: Handshake,
+      "Helping local traders take payments, reach customers, and keep their technology running.",
+    icon: Store,
   },
   {
-    title: "Resilient tech ecosystems",
+    title: "Connectivity where it is needed",
     description:
-      "Long-term capacity building so African businesses and communities can sustain their own growth.",
-    icon: Users,
+      "Bringing reliable internet to homes and businesses across Dutywa and the surrounding areas.",
+    icon: Wifi,
   },
 ];

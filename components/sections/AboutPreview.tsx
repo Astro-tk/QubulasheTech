@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
 import { impactHighlights } from "@/lib/content";
 
-export function AboutPreview() {
+export function AboutPreview({ showCta = true }: { showCta?: boolean }) {
   return (
     <section id="about" className="bg-white py-20 lg:py-28">
       <Container>
@@ -13,10 +13,10 @@ export function AboutPreview() {
           {/* Imagery */}
           <Reveal className="relative order-last lg:order-first">
             <div className="relative aspect-[5/6] overflow-hidden rounded-3xl">
-              {/* Unsplash — mentor teaching young people technology. Replace with a licensed / branded photo. */}
+              {/* Unsplash — small business owner using a laptop. Replace with a real photo of the team or shop. */}
               <Image
-                src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80"
-                alt="A mentor guiding a group of young learners working on laptops"
+                src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80"
+                alt="A small business owner working on a laptop behind a shop counter"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
@@ -25,9 +25,11 @@ export function AboutPreview() {
             {/* Overlapping accent panel */}
             <div className="absolute -bottom-6 -right-4 hidden max-w-[15rem] rounded-2xl bg-navy-900 p-6 text-white shadow-xl sm:block">
               <p className="font-display text-lg font-semibold leading-snug">
-                &ldquo;Talent is everywhere. Opportunity is not.&rdquo;
+                Based in Dutywa, Eastern Cape
               </p>
-              <p className="mt-2 text-sm text-teal-400">We&apos;re changing that.</p>
+              <p className="mt-2 text-sm text-teal-400">
+                Serving the surrounding areas
+              </p>
             </div>
           </Reveal>
 
@@ -36,27 +38,25 @@ export function AboutPreview() {
             <Reveal>
               <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-teal-600">
                 <span className="h-px w-6 bg-teal-500" aria-hidden />
-                Our story
+                About us
               </span>
             </Reveal>
             <Reveal delay={80}>
               <h2 className="mt-4 text-3xl font-bold text-navy-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]">
-                Building technology and opportunity, together
+                Technology that works for our community
               </h2>
             </Reveal>
             <Reveal delay={140}>
               <p className="mt-5 text-lg leading-relaxed text-slate-soft">
-                For roughly a decade, Qubulashe Tech Innovations has helped
-                organisations across the continent transform how they work.
-                But great technology means little if it leaves people behind.
+                Qubulashe Tech Innovations is a technology company based in
+                Dutywa, Eastern Cape. We provide affordable technology
+                solutions, internet services, and digital skills training.
               </p>
             </Reveal>
             <Reveal delay={200}>
               <p className="mt-4 leading-relaxed text-slate-soft">
-                That is why our commercial work funds a bigger mission: bringing
-                cybersecurity awareness, networking fundamentals, and real job
-                opportunities to rural and disadvantaged youth and families, and
-                building resilient tech ecosystems that last.
+                Our goal is to empower rural communities and small businesses
+                with the tools and knowledge to grow in the digital economy.
               </p>
             </Reveal>
 
@@ -81,14 +81,16 @@ export function AboutPreview() {
               })}
             </ul>
 
-            <Reveal delay={520}>
-              <div className="mt-9">
-                <Button href="/about" variant="secondary">
-                  More about our mission
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </Button>
-              </div>
-            </Reveal>
+            {showCta && (
+              <Reveal delay={520}>
+                <div className="mt-9">
+                  <Button href="/about" variant="secondary">
+                    More about us
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Button>
+                </div>
+              </Reveal>
+            )}
           </div>
         </div>
       </Container>
