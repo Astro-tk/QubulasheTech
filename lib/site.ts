@@ -6,8 +6,8 @@
 export const site = {
   name: "Qubulashe Tech Innovations",
   shortName: "Qubulashe",
-  // Replace with the production domain once the site is deployed.
-  url: "https://qubulashe.com",
+  // Production domain (connected on Vercel).
+  url: "https://qubulasheinnovations.co.za",
   tagline: "Technology Solutions for Business & Community",
   description:
     "Qubulashe Tech Innovations is a technology company based in Dutywa, Eastern Cape. We provide affordable technology solutions, internet services, and digital skills training for rural communities and small businesses.",
