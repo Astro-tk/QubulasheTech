@@ -22,6 +22,23 @@ export const site = {
   location: "Dutywa, Eastern Cape",
   serviceArea: "Dutywa and surrounding areas",
   hours: "Monday to Saturday, 8:00 AM to 5:00 PM",
+
+  // --- Social profiles (icons defined in components/ui/SocialIcon.tsx) ---
+  // To add YouTube once the channel link is available, uncomment the entry
+  // below and paste the channel URL.
+  socials: [
+    {
+      label: "WhatsApp Channel",
+      href: "https://whatsapp.com/channel/0029Vb88i8j9mrGgolUz9B37",
+      icon: "whatsapp",
+    },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/sisonke-kalimashe-548a1b361",
+      icon: "linkedin",
+    },
+    // { label: "YouTube", href: "https://www.youtube.com/@REPLACE_ME", icon: "youtube" },
+  ],
 } as const;
 
 /** Primary navigation shared by the header and footer. */

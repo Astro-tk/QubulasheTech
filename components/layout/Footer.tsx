@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, MapPin, Clock, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
+import { SocialIcon, type SocialName } from "@/components/ui/SocialIcon";
 import { site, navLinks } from "@/lib/site";
 import { services } from "@/lib/content";
 
@@ -102,10 +103,25 @@ export function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 py-8">
+        <div className="flex flex-col gap-6 border-t border-white/10 py-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-mist/50">
             © {year} {site.name}. All rights reserved.
           </p>
+          <ul className="flex items-center gap-3">
+            {site.socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-mist/70 ring-1 ring-white/10 transition-colors hover:bg-teal-500 hover:text-navy-950 hover:ring-teal-500"
+                >
+                  <SocialIcon name={social.icon as SocialName} className="h-[18px] w-[18px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </footer>

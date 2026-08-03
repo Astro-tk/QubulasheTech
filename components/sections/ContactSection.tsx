@@ -2,6 +2,7 @@ import { Mail, MapPin, Clock, MessageCircle, Truck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
+import { SocialIcon, type SocialName } from "@/components/ui/SocialIcon";
 import { ContactForm } from "./ContactForm";
 import { site } from "@/lib/site";
 
@@ -101,6 +102,28 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
                   );
                 })}
               </ul>
+
+              {/* Follow us */}
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-teal-400">
+                  Follow us
+                </p>
+                <ul className="mt-4 flex items-center gap-3">
+                  {site.socials.map((social) => (
+                    <li key={social.label}>
+                      <a
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={social.label}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-mist/80 ring-1 ring-white/10 transition-colors hover:bg-teal-500 hover:text-navy-950 hover:ring-teal-500"
+                      >
+                        <SocialIcon name={social.icon as SocialName} className="h-[18px] w-[18px]" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </Reveal>
 
